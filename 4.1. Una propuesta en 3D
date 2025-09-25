@@ -1,0 +1,77 @@
+        using UnityEngine;
+        using UnityEngine.UI;
+
+        public class UIExample : MonoBehaviour
+        {
+            public Text scoreText; 
+
+            void Start()
+            {
+                scoreText.text = "Puntos: 0"; 
+            }
+        }
+		        using UnityEngine;
+        using UnityEditor.UIElements; 
+        using UnityEngine.UIElements; 
+
+        public class RuntimeUI : MonoBehaviour
+        {
+            public UIDocument uiDocument; 
+
+            void Start()
+            {
+                VisualElement root = uiDocument.rootVisualElement;
+                Button myButton = root.Q<Button>("MyButton"); 
+
+                myButton.clicked += () => {
+                    Debug.Log("¡Botón presionado!");
+                };
+            }
+        }
+		
+		    using UnityEngine;
+
+    [RequireComponent(typeof(CharacterController))] 
+    public class PlayerMovement : MonoBehaviour
+    {
+        public float speed = 5.0f; 
+        private CharacterController controller;
+
+        void Start()
+        {
+           
+            controller = GetComponent<CharacterController>();
+        }
+
+        void Update()
+        {
+     
+            float horizontalInput = Input.GetAxis("Horizontal"); 
+            float verticalInput = Input.GetAxis("Vertical");   
+
+           
+            Vector3 movementDirection = new Vector3(horizontalInput, 0, verticalInput);
+
+          
+            movementDirection = Vector3.Normalize(movementDirection);
+
+            controller.SimpleMove(movementDirection * speed);
+        }
+    }
+	using UnityEngine;
+
+public class DetectorDeColisiones : MonoBehaviour
+{
+    void OnCollisionEnter(Collision collisionInfo)
+    {
+        Debug.Log("Se ha detectado una colisión con el objeto: " + collisionInfo.collider.name);
+    }
+}
+        public Transform target; 
+        public Vector3 offset; 
+		
+		        void Update()
+        {
+            transform.position = target.position + offset;
+        }
+	
